@@ -93,10 +93,11 @@ const SLOTS = [
     {id:"ulcon_d", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes del desayuno"}]},
   {title:"8:00 am", items:[
     {id:"sacub_am", name:"Sacubitrilo/valsartán 50 mg (Neblum)", dose:"½ tab"},
-    {id:"ipra_am", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"}]},
+    {id:"ipra_am", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"},
+    {id:"nov1", name:"Novanta 20 mg", dose:"1 tab"}]},
   {title:"9:00 am", items:[
     {id:"furo", name:"Furosemida 20 mg", dose:"1 tab"},
-    {id:"bud_am", name:"Budesonida", dose:"2 inhalaciones con aerocámara", tag:"dosis por confirmar"},
+    {id:"bud_am", name:"Budesonida", dose:"2 inhalaciones con aerocámara"},
     {id:"apix", name:"Apixabán 2,5 mg", dose:"1 tab", from:"2026-12-25", tag:"preguntar al médico"}]},
   {title:"Después del desayuno", items:[
     {id:"probio", name:"Probiótico 20 billones", dose:"1 tab"}]},
@@ -104,34 +105,33 @@ const SLOTS = [
     {id:"vitd", name:"Vitamina D3/K2 5000 UI", dose:"1 tab"},
     {id:"omega", name:"Omega 3 1000 mg", dose:"1 cápsula"}]},
   {title:"11:00 am", items:[
-    {id:"levo", name:"Levofloxacino 500 mg", dose:"1 tab, 7 días", tag:"fecha de inicio por confirmar"},
+    {id:"levo", name:"Levofloxacino 500 mg", dose:"1 tab a las 11 am (6 días más)", from:"2026-12-21", to:"2026-12-26"},
     {id:"bisop", name:"Bisoprolol 5 mg", dose:"1 tab"}]},
-  {title:"Antes del almuerzo", items:[
-    {id:"ulcon_a", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes del almuerzo"}]},
-  {title:"Almuerzo", items:[
+  {title:"Antes y con el almuerzo", items:[
+    {id:"ulcon_a", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes del almuerzo"},
     {id:"actu", name:"Actumir (empagliflozina) 10 mg", dose:"1 tab con el almuerzo"}]},
   {title:"3:00 pm", items:[
     {id:"ipra_pm", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"}]},
   {title:"Antes de la cena", items:[
-    {id:"ulcon_c", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes de la cena", tag:"hora de cena por confirmar"}]},
+    {id:"ulcon_c", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes de la cena"}]},
   {title:"8:00 pm", items:[
-    {id:"sacub_pm", name:"Sacubitrilo/valsartán 50 mg (Neblum)", dose:"½ tab"}]},
+    {id:"sacub_pm", name:"Sacubitrilo/valsartán 50 mg (Neblum)", dose:"½ tab"},
+    {id:"nov2", name:"Novanta 20 mg", dose:"1 tab"}]},
   {title:"9:00 pm", items:[
-    {id:"bud_pm", name:"Budesonida", dose:"2 inhalaciones con aerocámara", tag:"dosis por confirmar"},
+    {id:"bud_pm", name:"Budesonida", dose:"2 inhalaciones con aerocámara"},
     {id:"zolp", name:"Zolpidem 10 mg", dose:"½ tab (5 mg)"}]},
   {title:"10:00 pm", items:[
     {id:"ipra_pn", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"}]},
   {title:"Al acostarse", items:[
     {id:"oxi", name:"Oxígeno 2 L por cánula nasal", dose:"Para dormir"}]},
   {title:"Horario por confirmar", items:[
-    {id:"nov1", name:"Novanta 20 mg", dose:"1 tab, toma 1 de 2 (cada 12 h)", tag:"nombre ilegible"},
-    {id:"nov2", name:"Novanta 20 mg", dose:"1 tab, toma 2 de 2 (cada 12 h)", tag:"nombre ilegible"},
     {id:"amio", name:"Amiodarona 200 mg", dose:"1 tab diaria"},
     {id:"pulmo", name:"Pulmolix o Mucinex", dose:"1 sobre diluido, 1 vez al día"}]},
   {title:"Pendiente", items:[
     {id:"hema", name:"Hematología completa", dose:"Hacerla el 24/12 y avisar el resultado"}]}
 ];
 
+const AVISOS = {"2026-12-25": "Preguntar al médico si ya debemos empezar el apixabán, por el tema del sangrado."};
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const DOW = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
 
@@ -152,7 +152,7 @@ function loadDay(k){
 function saveDay(k, obj){
   try { localStorage.setItem("tomas-"+k, JSON.stringify(obj)); } catch(e) {}
 }
-function avail(it, k){ return !it.from || k >= it.from; }
+function avail(it, k){ return (!it.from || k >= it.from) && (!it.to || k <= it.to); }
 function counts(k){
   const s = loadDay(k);
   let t = 0, d = 0;
@@ -223,6 +223,7 @@ function renderCal(app){
   }
   app.append(grid);
   app.append(el("p","legend","La barra verde muestra cuántas tomas se marcaron ese día."));
+  if (AVISOS[TODAY]) app.append(el("div","calnote", "Aviso de hoy: "+AVISOS[TODAY]));
   app.append(el("div","calnote","Lista por confirmar con el médico o el farmacéutico. Antes de empezar, revisen el aviso dentro de cada día."));
 }
 
@@ -233,6 +234,7 @@ function renderDay(app){
   app.append(back);
 
   app.append(el("div","dayname", longDate(sel)));
+  if (AVISOS[sel]) app.append(el("div","calnote", "Aviso: "+AVISOS[sel]));
 
   if (sel !== TODAY) {
     const other = el("button","btn primary","Ir a las tomas de hoy");
@@ -264,10 +266,9 @@ function renderDay(app){
   const ul = el("ul");
   [
     ["Apixabán", " (anticoagulante) empieza el 25/12. Como hubo sangrado digestivo, preguntar al médico si debe iniciarse y cuándo."],
-    ["Novanta", ": el nombre es ilegible. Sus horarios, los de la amiodarona y los del Pulmolix no están indicados."],
-    ["Budesonida", ": la receta dice 200 o 400 µg."],
-    ["Ulcon", ": la receta no indica la hora de la cena ni la fecha de fin."],
-    ["Levofloxacino", ": son 7 días, pero la receta no indica la fecha de inicio."]
+    ["Amiodarona y Pulmolix", ": la receta no indica la hora."],
+    ["Ulcon", ": la receta no indica la fecha de fin."],
+    ["Levofloxacino", ": ya se tomó hoy (20/12). Sigue mañana 21/12 a las 11 am, 6 días más."]
   ].forEach(function(p){
     const li = el("li");
     li.append(el("strong","",p[0]), document.createTextNode(p[1]));
@@ -302,7 +303,7 @@ function renderDay(app){
       if (it.tag) n.append(el("span","tag", it.tag));
       const detail = ok
         ? (missed ? "No registrada · "+it.dose : it.dose)
-        : "Empieza el "+new Date(it.from+"T12:00:00").toLocaleDateString("es",{day:"numeric",month:"long"});
+        : (it.to && sel > it.to ? "Tratamiento terminado" : "Empieza el "+new Date(it.from+"T12:00:00").toLocaleDateString("es",{day:"numeric",month:"long"}));
       txt.append(n, el("div","detail", detail));
       b.append(box, txt);
       if (on && st[it.id] && st[it.id].t) b.append(el("span","stamp","Tomada "+st[it.id].t));
