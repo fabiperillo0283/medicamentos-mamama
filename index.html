@@ -117,7 +117,7 @@ const SLOTS = [
     {id:"sacub_am", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
     {id:"ipra_am", com:"Bromuro de ipratropio", of:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones", nota:"Con aerocámara"},
     {id:"nov1", com:"Novanta 20 mg", of:"Vonoprazán 20 mg", dose:"1 tableta", to:"2027-01-19", nota:"Por 1 mes: hasta el 19/01/2027"},
-    {id:"amio", com:"Sin marca visible en la caja", of:"Amiodarona clorhidrato 200 mg", dose:"1 tableta", nota:"Cada 12 horas hasta el 26/12. Desde el 27/12, 1 vez al día"},
+    {id:"amio", com:"Sin marca visible en la caja", of:"Amiodarona clorhidrato 200 mg", dose:"1 tableta", from:"2026-12-21", nota:"Cada 12 horas del 21/12 al 27/12. Desde el 28/12, 1 vez al día"},
     {id:"pulmo", com:"Pulmolix labs", of:"N-acetilcisteína 600 mg", dose:"1 sobre", nota:"Diluido en agua. Diario, permanente"}]},
   {title:"9:00 am", items:[
     {id:"bud_am", com:"BudeCort", of:"Budesonida", dose:"2 inhalaciones", nota:"Con aerocámara"}]},
@@ -141,7 +141,7 @@ const SLOTS = [
   {title:"7:00 pm", items:[
     {id:"bisop", com:"Biotalol 5 mg", of:"Bisoprolol 5 mg", dose:"1 tableta"}]},
   {title:"8:00 pm", items:[
-    {id:"amio_pm", com:"Sin marca visible en la caja", of:"Amiodarona clorhidrato 200 mg", dose:"1 tableta", from:"2026-12-20", to:"2026-12-26", nota:"Cada 12 horas, solo hasta el 26/12"},
+    {id:"amio_pm", com:"Sin marca visible en la caja", of:"Amiodarona clorhidrato 200 mg", dose:"1 tableta", from:"2026-12-21", to:"2026-12-27", nota:"Cada 12 horas, solo del 21/12 al 27/12"},
     {id:"sacub_pm", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
     {id:"nov2", com:"Novanta 20 mg", of:"Vonoprazán 20 mg", dose:"1 tableta", to:"2027-01-19", nota:"Por 1 mes: hasta el 19/01/2027"}]},
   {title:"9:00 pm", items:[
@@ -346,7 +346,7 @@ function renderDay(app){
   [
     ["Apixabán", " (anticoagulante) empieza el 25/12. Como hubo sangrado digestivo, preguntar al médico si debe iniciarse y cuándo."],
     ["Probiótico", ": la caja dice 25 billones y la receta dice 20."],
-    ["Amiodarona", ": no tiene nombre comercial visible. La semana cada 12 horas se contó desde el 20/12; confirmar esa fecha."],
+    ["Amiodarona", ": no tiene nombre comercial visible. La semana cada 12 horas se contó desde el 21/12; confirmar esa fecha."],
     ["Levofloxacino", ": ya se tomó hoy (20/12). Sigue mañana 21/12 a las 10 am, 6 días más."]
   ].forEach(function(p){
     const li = el("li");
