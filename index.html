@@ -10,72 +10,79 @@
 :root{
   --bg:#f5f7f9; --card:#ffffff; --ink:#1b2330; --muted:#4f5b69;
   --accent:#1d5f7a; --ok:#23704a; --done:#e3f3e9;
-  --warn:#8a4a00; --warnbg:#fff3dc; --line:#cfd8e1; --head:#e9f0f5; --track:#dde5ec;
+  --warn:#8a4a00; --warnbg:#fff3dc; --warnline:#c97a1a; --line:#cfd8e1; --head:#e9f0f5; --track:#dde5ec;
+  --bad:#9a3d1f;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:20px;line-height:1.4;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:22px;line-height:1.4;color-scheme:light}
 .wrap{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:30px;margin:6px 0 4px;text-wrap:balance}
-.sub{color:var(--muted);font-size:19px;margin:0 0 12px}
+h1{font-size:32px;margin:6px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);font-size:20px;margin:0 0 12px}
 button{font-family:inherit}
-.btn{font:inherit;font-size:19px;padding:12px 18px;border-radius:12px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;min-height:52px}
-.btn.primary{background:var(--accent);color:#fff;width:100%;font-size:22px;font-weight:700;min-height:64px;margin:6px 0 16px}
+.btn{font:inherit;font-size:20px;padding:12px 18px;border-radius:12px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;min-height:56px}
+.btn.primary{background:var(--accent);color:#fff;width:100%;font-size:24px;font-weight:700;min-height:68px;margin:6px 0 16px}
 .btn:focus-visible,.cell:focus-visible,.item:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
 
 /* Calendario */
 .calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 10px}
-.calhead h2{font-size:26px;margin:0;text-transform:capitalize;text-align:center;flex:1}
-.nav{width:56px;height:56px;font-size:30px;line-height:1;padding:0}
+.calhead h2{font-size:28px;margin:0;text-transform:capitalize;text-align:center;flex:1}
+.nav{width:60px;height:60px;font-size:32px;line-height:1;padding:0}
 .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.dow div{text-align:center;font-size:16px;font-weight:700;color:var(--muted);padding:4px 0}
-.cell{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:66px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:inherit;font-size:20px;color:var(--ink);cursor:pointer}
+.dow div{text-align:center;font-size:17px;font-weight:700;color:var(--muted);padding:4px 0}
+.cell{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:70px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:inherit;font-size:21px;color:var(--ink);cursor:pointer}
 .cell:hover{background:#f3f8fb}
 .cell.blank{visibility:hidden}
 .cell.today{border:3px solid var(--accent);font-weight:700}
 .cell.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
-.cell .track{width:100%;height:7px;background:var(--track);border-radius:4px;overflow:hidden}
+.cell .track{width:100%;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
 .cell.sel .track{background:rgba(255,255,255,.35)}
 .cell .track i{display:block;height:100%;background:var(--ok);width:0%}
 .cell.sel .track i{background:#fff}
 .cell.nodata .track{visibility:hidden}
-.legend{color:var(--muted);font-size:16px;margin:10px 0 0}
-.calnote{background:var(--warnbg);border:2px solid #c97a1a;border-radius:14px;padding:12px 14px;margin:16px 0 4px;font-size:18px}
+.legend{color:var(--muted);font-size:18px;margin:10px 0 0}
+.calnote{background:var(--warnbg);border:2px solid var(--warnline);border-radius:14px;padding:12px 14px;margin:16px 0 4px;font-size:20px}
 
 /* Vista del día */
 .back{margin-bottom:8px}
-.dayname{font-size:26px;font-weight:700;margin:6px 0 4px;text-transform:capitalize;text-wrap:balance}
+.dayname{font-size:28px;font-weight:700;margin:6px 0 4px;text-transform:capitalize;text-wrap:balance}
 .progress{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;position:sticky;top:0;z-index:2;margin:10px 0}
-.pct{font-size:22px;font-weight:700}
-.pct small{display:block;font-size:18px;font-weight:400;color:var(--warn);margin-top:4px}
-.bar{height:20px;background:var(--track);border-radius:10px;overflow:hidden;margin-top:10px}
+.pct{font-size:24px;font-weight:700}
+.pct small{display:block;font-size:20px;font-weight:400;color:var(--warn);margin-top:4px}
+.bar{height:22px;background:var(--track);border-radius:11px;overflow:hidden;margin-top:10px}
 .bar>div{height:100%;background:var(--ok);width:0%;transition:width .3s}
-.alert{background:var(--warnbg);border:2px solid #c97a1a;border-radius:16px;padding:14px 16px;margin:16px 0}
-.alert h2{font-size:22px;margin:0 0 8px}
+.alert{background:var(--warnbg);border:2px solid var(--warnline);border-radius:16px;padding:14px 16px;margin:16px 0}
+.alert h2{font-size:24px;margin:0 0 8px}
 .alert ul{margin:0;padding-left:22px}
 .alert li{margin:6px 0}
 .emergency{font-weight:700;color:#7a1f1f}
 .slot{background:var(--card);border:2px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
-.slot h3{font-size:22px;margin:0;padding:12px 16px;background:var(--head);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.slot h3{font-size:24px;margin:0;padding:12px 16px;background:var(--head);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .slot.complete h3{background:var(--done);color:var(--ok)}
-.count{font-size:19px;white-space:nowrap}
-.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 16px;min-height:76px;font:inherit;color:inherit;cursor:pointer}
+.count{font-size:20px;white-space:nowrap}
+.item{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:16px;min-height:88px;font:inherit;color:inherit;cursor:pointer}
 .item:first-of-type{border-top:0}
 .item:hover:not(:disabled){background:#f3f8fb}
 .item:disabled{opacity:.55;cursor:not-allowed}
-.box{flex:0 0 46px;height:46px;border:3px solid var(--accent);border-radius:10px;display:grid;place-items:center;font-size:30px;font-weight:700;color:#fff;background:#fff}
+.box{flex:0 0 58px;height:58px;border:4px solid var(--accent);border-radius:12px;display:grid;place-items:center;font-size:36px;font-weight:700;color:#fff;background:#fff;margin-top:4px}
 .item[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok)}
-.item[aria-pressed="true"] .name{text-decoration:line-through;color:var(--muted)}
-.item.missed .box{border-color:#b04a2a}
+.item.missed .box{border-color:var(--bad)}
+.item[aria-pressed="true"] .com{text-decoration:line-through;color:var(--muted)}
 .txt{flex:1;min-width:0}
-.name{font-weight:700;font-size:21px}
-.detail{color:var(--muted);font-size:18px}
-.item.missed .detail{color:#9a3d1f;font-weight:700}
-.stamp{font-size:17px;color:var(--ok);white-space:nowrap;font-weight:700}
-.tag{display:inline-block;font-size:15px;font-weight:400;background:var(--warnbg);border:1px solid #c97a1a;color:var(--warn);border-radius:8px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+.linea{font-size:19px;line-height:1.35;margin:2px 0}
+.lbl{font-weight:700;color:var(--accent);text-transform:uppercase;font-size:14px;letter-spacing:.04em;display:block;margin-top:4px}
+.com{font-weight:700;font-size:26px;line-height:1.2}
+.of{color:var(--muted);font-size:19px}
+.dosis{font-size:30px;font-weight:700;margin-top:6px;color:var(--ink)}
+.item.missed .dosis{color:var(--bad)}
+.nota{font-size:20px;color:var(--muted);margin-top:2px}
+.aviso{margin-top:8px;background:var(--warnbg);border:2px solid var(--warnline);color:var(--warn);border-radius:10px;padding:6px 10px;font-size:19px;font-weight:700}
+.missedtxt{color:var(--bad);font-size:19px;font-weight:700;margin-top:4px}
+.stamp{font-size:19px;color:var(--ok);font-weight:700;margin-top:6px;display:block}
+.tagpend{display:inline-block;font-size:16px;font-weight:400;background:var(--warnbg);border:1px solid var(--warnline);color:var(--warn);border-radius:8px;padding:1px 8px;margin-left:6px}
 .notes{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
-.notes h2{font-size:22px;margin:0 0 8px}
+.notes h2{font-size:24px;margin:0 0 8px}
 .notes p{margin:6px 0}
-@media (max-width:420px){body{font-size:19px}.name{font-size:19px}.stamp{display:block;margin-top:4px}.cell{min-height:58px;font-size:18px}.nav{width:50px;height:50px}}
+@media (max-width:420px){body{font-size:20px}.com{font-size:24px}.dosis{font-size:28px}.cell{min-height:60px;font-size:19px}.nav{width:52px;height:52px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -85,50 +92,59 @@ button{font-family:inherit}
 </div>
 
 <script>
+/*
+  Cada medicamento tiene:
+  com = nombre comercial (el de la caja)
+  of  = nombre oficial (el genérico)
+  dose = cuánto tomar (en grande)
+  nota = cuándo o cómo
+  aviso = alerta especial (media tableta, etc.)
+  from / to = fechas de inicio y fin, si aplica
+*/
 const SLOTS = [
   {title:"Al despertar, en ayunas", items:[
-    {id:"seles", name:"Seles (vitamina E + selenio)", dose:"1 cápsula"}]},
+    {id:"seles", com:"Selene", of:"Vitamina E + selenio", dose:"1 cápsula", nota:"En ayunas"}]},
   {title:"Antes del desayuno", items:[
-    {id:"vitc", name:"Vitamina C liposomal 1 g", dose:"1 cápsula"},
-    {id:"ulcon_d", name:"Ulcraf suspensión", dose:"5 mililitros, ½ hora antes del desayuno"}]},
+    {id:"vitc", com:"Nuvitt Vitamina C liposomal", of:"Vitamina C liposomal 1 g", dose:"1 cápsula", nota:"Antes del desayuno"},
+    {id:"ulcon_d", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes del desayuno"}]},
   {title:"8:00 am", items:[
-    {id:"sacub_am", name:"Sacubitrilo/valsartán 50 mg (Neblum)", dose:"½ tab"},
-    {id:"ipra_am", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"},
-    {id:"nov1", name:"Novanta 20 mg", dose:"1 tab"}]},
+    {id:"sacub_am", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
+    {id:"ipra_am", com:"Sin nombre comercial anotado", of:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones", nota:"Con aerocámara"},
+    {id:"nov1", com:"Novanta 20 mg", of:"Vonoprazán 20 mg", dose:"1 tableta"}]},
   {title:"9:00 am", items:[
-    {id:"furo", name:"Furosemida 20 mg", dose:"1 tab"},
-    {id:"bud_am", name:"Budesonida", dose:"2 inhalaciones con aerocámara"},
-    {id:"apix", name:"Apixabán 2,5 mg", dose:"1 tab", from:"2026-12-25", tag:"preguntar al médico"}]},
+    {id:"furo", com:"Lasix", of:"Furosemida 20 mg", dose:"1 tableta"},
+    {id:"bud_am", com:"BudeCort", of:"Budesonida", dose:"2 inhalaciones", nota:"Con aerocámara"},
+    {id:"apix", com:"Sin nombre comercial en la caja", of:"Apixabán 2,5 mg", dose:"1 tableta", from:"2026-12-25", aviso:"Preguntar al médico si ya debe empezar, por el sangrado"}]},
   {title:"Después del desayuno", items:[
-    {id:"probio", name:"Probiótico 20 billones", dose:"1 tab"}]},
+    {id:"probio", com:"NOW Probiotic-10", of:"Probiótico", dose:"1 cápsula", aviso:"La caja dice 25 billones; la receta dice 20. Confirmar"}]},
   {title:"10:00 am", items:[
-    {id:"vitd", name:"Vitamina D3/K2 5000 UI", dose:"1 tab"},
-    {id:"omega", name:"Omega 3 1000 mg", dose:"1 cápsula"}]},
+    {id:"vitd", com:"Nuvitt D3 + K2", of:"Vitamina D3/K2 5000 UI", dose:"1 tableta"},
+    {id:"omega", com:"NOW Omega-3", of:"Omega 3 1000 mg", dose:"1 cápsula"}]},
   {title:"11:00 am", items:[
-    {id:"levo", name:"Levofloxacino 500 mg", dose:"1 tab a las 11 am (6 días más)", from:"2026-12-21", to:"2026-12-26"},
-    {id:"bisop", name:"Bisoprolol 5 mg", dose:"1 tab"}]},
+    {id:"levo", com:"Kevol 500", of:"Levofloxacino 500 mg", dose:"1 tableta", nota:"Hasta el 26/12", from:"2026-12-21", to:"2026-12-26"},
+    {id:"bisop", com:"Biotalol 5 mg", of:"Bisoprolol 5 mg", dose:"1 tableta"}]},
   {title:"Antes y con el almuerzo", items:[
-    {id:"ulcon_a", name:"Ulcraf suspensión", dose:"5 mililitros, ½ hora antes del almuerzo"},
-    {id:"actu", name:"Actumir (empagliflozina) 10 mg", dose:"1 tab con el almuerzo"}]},
+    {id:"ulcon_a", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes del almuerzo"},
+    {id:"actu", com:"Actumir 10 mg", of:"Empagliflozina 10 mg", dose:"1 tableta", nota:"Con el almuerzo"}]},
   {title:"3:00 pm", items:[
-    {id:"ipra_pm", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"}]},
+    {id:"ipra_pm", com:"Sin nombre comercial anotado", of:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones", nota:"Con aerocámara"}]},
   {title:"Antes de la cena", items:[
-    {id:"ulcon_c", name:"Ulcraf suspensión", dose:"5 mililitros, ½ hora antes de la cena"}]},
+    {id:"ulcon_c", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes de la cena"}]},
   {title:"8:00 pm", items:[
-    {id:"sacub_pm", name:"Sacubitrilo/valsartán 50 mg (Neblum)", dose:"½ tab"},
-    {id:"nov2", name:"Novanta 20 mg", dose:"1 tab"}]},
+    {id:"sacub_pm", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
+    {id:"nov2", com:"Novanta 20 mg", of:"Vonoprazán 20 mg", dose:"1 tableta"}]},
   {title:"9:00 pm", items:[
-    {id:"bud_pm", name:"Budesonida", dose:"2 inhalaciones con aerocámara"},
-    {id:"zolp", name:"Zolpidem 10 mg", dose:"½ tab (5 mg)"}]},
+    {id:"bud_pm", com:"BudeCort", of:"Budesonida", dose:"2 inhalaciones", nota:"Con aerocámara"},
+    {id:"zolp", com:"Valpizop 10 mg", of:"Zolpidem 10 mg", dose:"½ tableta", aviso:"Media tableta (5 mg): partir por la mitad"}]},
   {title:"10:00 pm", items:[
-    {id:"ipra_pn", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"}]},
+    {id:"ipra_pn", com:"Sin nombre comercial anotado", of:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones", nota:"Con aerocámara"}]},
   {title:"Al acostarse", items:[
-    {id:"oxi", name:"Oxígeno 2 L por cánula nasal", dose:"Para dormir"}]},
+    {id:"oxi", com:"—", of:"Oxígeno", dose:"2 litros", nota:"Cánula nasal, para dormir"}]},
   {title:"Horario por confirmar", items:[
-    {id:"amio", name:"Amiodarona 200 mg", dose:"1 tab diaria"},
-    {id:"pulmo", name:"Pulmolix o Mucinex", dose:"1 sobre diluido, 1 vez al día"}]},
+    {id:"amio", com:"Sin marca visible en la caja", of:"Amiodarona clorhidrato 200 mg", dose:"1 tableta", nota:"Hora por confirmar"},
+    {id:"pulmo", com:"Pulmolix labs", of:"N-acetilcisteína 600 mg", dose:"1 sobre", nota:"Diluido en agua. Hora por confirmar"}]},
   {title:"Pendiente", items:[
-    {id:"hema", name:"Hematología completa", dose:"Hacerla el 24/12 y avisar el resultado"}]}
+    {id:"hema", com:"—", of:"Hematología completa", dose:"Hacerla el 24/12", nota:"Avisar el resultado"}]}
 ];
 
 const AVISOS = {"2026-12-25": "Preguntar al médico si ya debemos empezar el apixabán, por el tema del sangrado."};
@@ -145,6 +161,9 @@ function nowHM(){
 function longDate(k){
   const s = new Date(k+"T12:00:00").toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function shortDate(k){
+  return new Date(k+"T12:00:00").toLocaleDateString("es",{day:"numeric",month:"long"});
 }
 function loadDay(k){
   try { return JSON.parse(localStorage.getItem("tomas-"+k) || "{}") || {}; } catch(e) { return {}; }
@@ -227,6 +246,49 @@ function renderCal(app){
   app.append(el("div","calnote","Lista por confirmar con el médico o el farmacéutico. Antes de empezar, revisen el aviso dentro de cada día."));
 }
 
+function linea(lbl, valor, cls){
+  const d = el("div","linea "+cls);
+  d.append(el("span","lbl", lbl), el("span", "", valor));
+  return d;
+}
+
+function itemEl(it, st, ok, missed){
+  const on = !!st[it.id];
+  const b = el("button","item");
+  b.type = "button";
+  b.disabled = !ok;
+  if (missed) b.classList.add("missed");
+  b.setAttribute("aria-pressed", on ? "true" : "false");
+  const box = el("span","box", on ? "✓" : (missed ? "✕" : ""));
+  const txt = el("span","txt");
+
+  const com = el("div","com", it.com);
+  const comLbl = el("span","lbl","Nombre comercial");
+  const ofLbl = el("span","lbl","Nombre oficial");
+  txt.append(comLbl, com, ofLbl, el("div","of", it.of));
+
+  if (ok) {
+    txt.append(el("div","dosis", it.dose));
+  } else if (it.to && sel > it.to) {
+    txt.append(el("div","dosis", "Tratamiento terminado"));
+  } else {
+    txt.append(el("div","dosis", "Empieza el "+shortDate(it.from)));
+  }
+  if (ok && it.nota) txt.append(el("div","nota", it.nota));
+  if (ok && it.aviso) txt.append(el("div","aviso", it.aviso));
+  if (missed) txt.append(el("div","missedtxt", "No registrada"));
+  if (on && st[it.id] && st[it.id].t) txt.append(el("span","stamp","Tomada a las "+st[it.id].t));
+
+  b.append(box, txt);
+  b.addEventListener("click", function(){
+    const s = loadDay(sel);
+    if (s[it.id]) delete s[it.id]; else s[it.id] = {t: nowHM()};
+    saveDay(sel, s);
+    render(true);
+  });
+  return b;
+}
+
 function renderDay(app){
   const back = el("button","btn back","← Volver al calendario");
   back.type = "button";
@@ -268,6 +330,8 @@ function renderDay(app){
     ["Apixabán", " (anticoagulante) empieza el 25/12. Como hubo sangrado digestivo, preguntar al médico si debe iniciarse y cuándo."],
     ["Amiodarona y Pulmolix", ": la receta no indica la hora."],
     ["Ulcraf", ": la receta no indica la fecha de fin."],
+    ["Probiótico", ": la caja dice 25 billones y la receta dice 20."],
+    ["Ipratropio y amiodarona", ": falta anotar el nombre comercial, porque no aparece en la caja de la foto."],
     ["Levofloxacino", ": ya se tomó hoy (20/12). Sigue mañana 21/12 a las 11 am, 6 días más."]
   ].forEach(function(p){
     const li = el("li");
@@ -289,31 +353,9 @@ function renderDay(app){
     if (sa && sd === sa) sec.classList.add("complete");
 
     sl.items.forEach(function(it){
-      const on = !!st[it.id];
       const ok = avail(it, sel);
-      const missed = past && ok && !on;
-      const b = el("button","item");
-      b.type = "button";
-      b.disabled = !ok;
-      if (missed) b.classList.add("missed");
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      const box = el("span","box", on ? "✓" : (missed ? "✕" : ""));
-      const txt = el("span","txt");
-      const n = el("div","name", it.name);
-      if (it.tag) n.append(el("span","tag", it.tag));
-      const detail = ok
-        ? (missed ? "No registrada · "+it.dose : it.dose)
-        : (it.to && sel > it.to ? "Tratamiento terminado" : "Empieza el "+new Date(it.from+"T12:00:00").toLocaleDateString("es",{day:"numeric",month:"long"}));
-      txt.append(n, el("div","detail", detail));
-      b.append(box, txt);
-      if (on && st[it.id] && st[it.id].t) b.append(el("span","stamp","Tomada "+st[it.id].t));
-      b.addEventListener("click", function(){
-        const s = loadDay(sel);
-        if (s[it.id]) delete s[it.id]; else s[it.id] = {t: nowHM()};
-        saveDay(sel, s);
-        render(true);
-      });
-      sec.append(b);
+      const missed = past && ok && !st[it.id];
+      sec.append(itemEl(it, st, ok, missed));
     });
     app.append(sec);
   });
@@ -321,7 +363,6 @@ function renderDay(app){
   const other = el("section","notes");
   other.append(el("h2","","Otras indicaciones"));
   other.append(el("p","","Dieta como esté indicada."));
-  other.append(el("p","","Oxígeno 2 L por cánula nasal para dormir."));
   other.append(el("p","","Cita en enero: escribir por WhatsApp a la secretaria Reyna, 0414-3962849."));
   app.append(other);
 }
