@@ -92,6 +92,9 @@ button{font-family:inherit}
 .prox-i{font-size:18px;margin:4px 0}
 .prox-late{font-size:16px;color:#8a4b00;margin-top:8px}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -177,11 +180,30 @@ function longDate(k){
 function shortDate(k){
   return new Date(k+"T12:00:00").toLocaleDateString("es",{day:"numeric",month:"long"});
 }
+var CACHE = {};
+var DB = null;
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBH9VHj_k5d2VS5YgsRhTtZ4psusnVUww8",
+  authDomain: "tomas-julieta.firebaseapp.com",
+  databaseURL: "https://tomas-julieta-default-rtdb.firebaseio.com",
+  projectId: "tomas-julieta",
+  storageBucket: "tomas-julieta.firebasestorage.app",
+  messagingSenderId: "519686525538",
+  appId: "1:519686525538:web:d78080d7f449fc9414373b"
+};
+try {
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key && key.indexOf("tomas-") === 0) CACHE[key.slice(6)] = JSON.parse(localStorage.getItem(key) || "{}");
+  }
+} catch (e) {}
 function loadDay(k){
-  try { return JSON.parse(localStorage.getItem("tomas-"+k) || "{}") || {}; } catch(e) { return {}; }
+  return CACHE[k] ? JSON.parse(JSON.stringify(CACHE[k])) : {};
 }
 function saveDay(k, obj){
+  CACHE[k] = obj;
   try { localStorage.setItem("tomas-"+k, JSON.stringify(obj)); } catch(e) {}
+  if (DB) DB.ref("dias/"+k).set(Object.keys(obj).length ? obj : null);
 }
 function avail(it, k){ return (!it.from || k >= it.from) && (!it.to || k <= it.to); }
 function counts(k){
@@ -438,6 +460,18 @@ function render(keepScroll){
   window.scrollTo(0, keepScroll ? y : 0);
 }
 
+try {
+  firebase.initializeApp(FIREBASE_CONFIG);
+  firebase.auth().onAuthStateChanged(function(u){
+    if (!u) return;
+    DB = firebase.database();
+    DB.ref("dias").on("value", function(snap){
+      CACHE = snap.val() || {};
+      render(true);
+    });
+  });
+  firebase.auth().signInAnonymously().catch(function(){});
+} catch (e) {}
 setInterval(function(){ if (view === "cal") render(true); }, 60000);
 render();
 </script>
