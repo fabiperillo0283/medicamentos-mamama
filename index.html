@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomas diarias de medicamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7f9; --card:#ffffff; --ink:#1b2330; --muted:#4f5b69;
+  --accent:#1d5f7a; --ok:#23704a; --done:#e3f3e9;
+  --warn:#8a4a00; --warnbg:#fff3dc; --line:#cfd8e1; --head:#e9f0f5; --track:#dde5ec;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:20px;line-height:1.4;color-scheme:light}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:30px;margin:6px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);font-size:19px;margin:0 0 12px}
+button{font-family:inherit}
+.btn{font:inherit;font-size:19px;padding:12px 18px;border-radius:12px;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;min-height:52px}
+.btn.primary{background:var(--accent);color:#fff;width:100%;font-size:22px;font-weight:700;min-height:64px;margin:6px 0 16px}
+.btn:focus-visible,.cell:focus-visible,.item:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+
+/* Calendario */
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 10px}
+.calhead h2{font-size:26px;margin:0;text-transform:capitalize;text-align:center;flex:1}
+.nav{width:56px;height:56px;font-size:30px;line-height:1;padding:0}
+.dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow div{text-align:center;font-size:16px;font-weight:700;color:var(--muted);padding:4px 0}
+.cell{background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:66px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:inherit;font-size:20px;color:var(--ink);cursor:pointer}
+.cell:hover{background:#f3f8fb}
+.cell.blank{visibility:hidden}
+.cell.today{border:3px solid var(--accent);font-weight:700}
+.cell.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cell .track{width:100%;height:7px;background:var(--track);border-radius:4px;overflow:hidden}
+.cell.sel .track{background:rgba(255,255,255,.35)}
+.cell .track i{display:block;height:100%;background:var(--ok);width:0%}
+.cell.sel .track i{background:#fff}
+.cell.nodata .track{visibility:hidden}
+.legend{color:var(--muted);font-size:16px;margin:10px 0 0}
+.calnote{background:var(--warnbg);border:2px solid #c97a1a;border-radius:14px;padding:12px 14px;margin:16px 0 4px;font-size:18px}
+
+/* Vista del día */
+.back{margin-bottom:8px}
+.dayname{font-size:26px;font-weight:700;margin:6px 0 4px;text-transform:capitalize;text-wrap:balance}
+.progress{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;position:sticky;top:0;z-index:2;margin:10px 0}
+.pct{font-size:22px;font-weight:700}
+.pct small{display:block;font-size:18px;font-weight:400;color:var(--warn);margin-top:4px}
+.bar{height:20px;background:var(--track);border-radius:10px;overflow:hidden;margin-top:10px}
+.bar>div{height:100%;background:var(--ok);width:0%;transition:width .3s}
+.alert{background:var(--warnbg);border:2px solid #c97a1a;border-radius:16px;padding:14px 16px;margin:16px 0}
+.alert h2{font-size:22px;margin:0 0 8px}
+.alert ul{margin:0;padding-left:22px}
+.alert li{margin:6px 0}
+.emergency{font-weight:700;color:#7a1f1f}
+.slot{background:var(--card);border:2px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+.slot h3{font-size:22px;margin:0;padding:12px 16px;background:var(--head);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.slot.complete h3{background:var(--done);color:var(--ok)}
+.count{font-size:19px;white-space:nowrap}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 16px;min-height:76px;font:inherit;color:inherit;cursor:pointer}
+.item:first-of-type{border-top:0}
+.item:hover:not(:disabled){background:#f3f8fb}
+.item:disabled{opacity:.55;cursor:not-allowed}
+.box{flex:0 0 46px;height:46px;border:3px solid var(--accent);border-radius:10px;display:grid;place-items:center;font-size:30px;font-weight:700;color:#fff;background:#fff}
+.item[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok)}
+.item[aria-pressed="true"] .name{text-decoration:line-through;color:var(--muted)}
+.item.missed .box{border-color:#b04a2a}
+.txt{flex:1;min-width:0}
+.name{font-weight:700;font-size:21px}
+.detail{color:var(--muted);font-size:18px}
+.item.missed .detail{color:#9a3d1f;font-weight:700}
+.stamp{font-size:17px;color:var(--ok);white-space:nowrap;font-weight:700}
+.tag{display:inline-block;font-size:15px;font-weight:400;background:var(--warnbg);border:1px solid #c97a1a;color:var(--warn);border-radius:8px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+.notes{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
+.notes h2{font-size:22px;margin:0 0 8px}
+.notes p{margin:6px 0}
+@media (max-width:420px){body{font-size:19px}.name{font-size:19px}.stamp{display:block;margin-top:4px}.cell{min-height:58px;font-size:18px}.nav{width:50px;height:50px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main id="app"></main>
+</div>
+
+<script>
+const SLOTS = [
+  {title:"Al despertar, en ayunas", items:[
+    {id:"seles", name:"Seles (vitamina E + selenio)", dose:"1 cápsula"}]},
+  {title:"Antes del desayuno", items:[
+    {id:"vitc", name:"Vitamina C liposomal 1 g", dose:"1 cápsula"},
+    {id:"ulcon_d", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes del desayuno"}]},
+  {title:"8:00 am", items:[
+    {id:"sacub_am", name:"Sacubitrilo/valsartán 50 mg (Neblum)", dose:"½ tab"},
+    {id:"ipra_am", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"}]},
+  {title:"9:00 am", items:[
+    {id:"furo", name:"Furosemida 20 mg", dose:"1 tab"},
+    {id:"bud_am", name:"Budesonida", dose:"2 inhalaciones con aerocámara", tag:"dosis por confirmar"},
+    {id:"apix", name:"Apixabán 2,5 mg", dose:"1 tab", from:"2026-12-25", tag:"preguntar al médico"}]},
+  {title:"Después del desayuno", items:[
+    {id:"probio", name:"Probiótico 20 billones", dose:"1 tab"}]},
+  {title:"10:00 am", items:[
+    {id:"vitd", name:"Vitamina D3/K2 5000 UI", dose:"1 tab"},
+    {id:"omega", name:"Omega 3 1000 mg", dose:"1 cápsula"}]},
+  {title:"11:00 am", items:[
+    {id:"levo", name:"Levofloxacino 500 mg", dose:"1 tab, 7 días", tag:"fecha de inicio por confirmar"},
+    {id:"bisop", name:"Bisoprolol 5 mg", dose:"1 tab"}]},
+  {title:"Antes del almuerzo", items:[
+    {id:"ulcon_a", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes del almuerzo"}]},
+  {title:"Almuerzo", items:[
+    {id:"actu", name:"Actumir (empagliflozina) 10 mg", dose:"1 tab con el almuerzo"}]},
+  {title:"3:00 pm", items:[
+    {id:"ipra_pm", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"}]},
+  {title:"Antes de la cena", items:[
+    {id:"ulcon_c", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes de la cena", tag:"hora de cena por confirmar"}]},
+  {title:"8:00 pm", items:[
+    {id:"sacub_pm", name:"Sacubitrilo/valsartán 50 mg (Neblum)", dose:"½ tab"}]},
+  {title:"9:00 pm", items:[
+    {id:"bud_pm", name:"Budesonida", dose:"2 inhalaciones con aerocámara", tag:"dosis por confirmar"},
+    {id:"zolp", name:"Zolpidem 10 mg", dose:"½ tab (5 mg)"}]},
+  {title:"10:00 pm", items:[
+    {id:"ipra_pn", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"}]},
+  {title:"Al acostarse", items:[
+    {id:"oxi", name:"Oxígeno 2 L por cánula nasal", dose:"Para dormir"}]},
+  {title:"Horario por confirmar", items:[
+    {id:"nov1", name:"Novanta 20 mg", dose:"1 tab, toma 1 de 2 (cada 12 h)", tag:"nombre ilegible"},
+    {id:"nov2", name:"Novanta 20 mg", dose:"1 tab, toma 2 de 2 (cada 12 h)", tag:"nombre ilegible"},
+    {id:"amio", name:"Amiodarona 200 mg", dose:"1 tab diaria"},
+    {id:"pulmo", name:"Pulmolix o Mucinex", dose:"1 sobre diluido, 1 vez al día"}]},
+  {title:"Pendiente", items:[
+    {id:"hema", name:"Hematología completa", dose:"Hacerla el 24/12 y avisar el resultado"}]}
+];
+
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DOW = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+
+function keyOf(d){
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function nowHM(){
+  const d = new Date();
+  return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+}
+function longDate(k){
+  const s = new Date(k+"T12:00:00").toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+function loadDay(k){
+  try { return JSON.parse(localStorage.getItem("tomas-"+k) || "{}") || {}; } catch(e) { return {}; }
+}
+function saveDay(k, obj){
+  try { localStorage.setItem("tomas-"+k, JSON.stringify(obj)); } catch(e) {}
+}
+function avail(it, k){ return !it.from || k >= it.from; }
+function counts(k){
+  const s = loadDay(k);
+  let t = 0, d = 0;
+  SLOTS.forEach(function(sl){ sl.items.forEach(function(it){
+    if (avail(it, k)) { t++; if (s[it.id]) d++; }
+  }); });
+  return {t:t, d:d};
+}
+
+const NOW = new Date();
+const TODAY = keyOf(NOW);
+let view = "cal";
+let sel = TODAY;
+let vy = NOW.getFullYear(), vm = NOW.getMonth();
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function renderCal(app){
+  const head = el("div","calhead");
+  const prev = el("button","btn nav","‹"); prev.type="button"; prev.setAttribute("aria-label","Mes anterior");
+  const next = el("button","btn nav","›"); next.type="button"; next.setAttribute("aria-label","Mes siguiente");
+  const title = el("h2", "", MESES[vm].charAt(0).toUpperCase()+MESES[vm].slice(1)+" "+vy);
+  head.append(prev, title, next);
+  prev.addEventListener("click", function(){ vm--; if (vm<0){vm=11; vy--;} render(); });
+  next.addEventListener("click", function(){ vm++; if (vm>11){vm=0; vy++;} render(); });
+
+  const today = el("button","btn primary","Ir a las tomas de hoy ("+NOW.getDate()+" de "+MESES[NOW.getMonth()]+")");
+  today.type = "button";
+  today.addEventListener("click", function(){ sel = TODAY; view = "day"; render(); });
+
+  app.append(
+    el("h1","","Tomas diarias de medicamentos"),
+    el("p","sub","Toca un día para ver y marcar sus tomas. Los días pasados muestran las tomas no registradas."),
+    today,
+    head
+  );
+
+  const dow = el("div","dow");
+  DOW.forEach(function(x){ dow.append(el("div","",x)); });
+  app.append(dow);
+
+  const grid = el("div","grid");
+  const first = new Date(vy, vm, 1).getDay();
+  const days = new Date(vy, vm+1, 0).getDate();
+  for (let i=0; i<first; i++) grid.append(el("div","cell blank"));
+  for (let d=1; d<=days; d++){
+    const k = vy+"-"+String(vm+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    const c = counts(k);
+    const b = el("button","cell");
+    b.type = "button";
+    if (k === TODAY) b.classList.add("today");
+    if (k === sel) b.classList.add("sel");
+    if (!c.d) b.classList.add("nodata");
+    b.append(el("span","",String(d)));
+    const tr = el("div","track");
+    const fill = el("i");
+    fill.style.width = (c.t ? Math.round(c.d/c.t*100) : 0) + "%";
+    tr.append(fill);
+    b.append(tr);
+    b.setAttribute("aria-label", d+" de "+MESES[vm]+": "+c.d+" de "+c.t+" tomas");
+    b.addEventListener("click", function(){ sel = k; view = "day"; render(); });
+    grid.append(b);
+  }
+  app.append(grid);
+  app.append(el("p","legend","La barra verde muestra cuántas tomas se marcaron ese día."));
+  app.append(el("div","calnote","Lista por confirmar con el médico o el farmacéutico. Antes de empezar, revisen el aviso dentro de cada día."));
+}
+
+function renderDay(app){
+  const back = el("button","btn back","← Volver al calendario");
+  back.type = "button";
+  back.addEventListener("click", function(){ view = "cal"; render(); });
+  app.append(back);
+
+  app.append(el("div","dayname", longDate(sel)));
+
+  if (sel !== TODAY) {
+    const other = el("button","btn primary","Ir a las tomas de hoy");
+    other.type = "button";
+    other.addEventListener("click", function(){ sel = TODAY; render(); });
+    app.append(el("p","sub", sel < TODAY ? "Estás viendo un día pasado." : "Estás viendo un día futuro."), other);
+  }
+
+  const st = loadDay(sel);
+  const c = counts(sel);
+  const past = sel < TODAY;
+  const prog = el("div","progress");
+  prog.setAttribute("role","status");
+  prog.setAttribute("aria-live","polite");
+  const pct = el("div","pct", c.d+" de "+c.t+" tomas marcadas");
+  if (past && c.d < c.t) pct.append(el("small","", "No registradas: "+(c.t-c.d)));
+  prog.append(pct);
+  const bar = el("div","bar");
+  const bf = el("div");
+  bf.style.width = (c.t ? Math.round(c.d/c.t*100) : 0) + "%";
+  bar.append(bf);
+  prog.append(bar);
+  app.append(prog);
+
+  const alert = el("section","alert");
+  alert.setAttribute("aria-label","Antes de usar esta lista");
+  alert.append(el("h2","","Antes de usar esta lista"));
+  alert.append(el("p","","Sale de la receta del 20/12/2026. Confírmala con el médico o el farmacéutico. Puntos por confirmar:"));
+  const ul = el("ul");
+  [
+    ["Apixabán", " (anticoagulante) empieza el 25/12. Como hubo sangrado digestivo, preguntar al médico si debe iniciarse y cuándo."],
+    ["Novanta", ": el nombre es ilegible. Sus horarios, los de la amiodarona y los del Pulmolix no están indicados."],
+    ["Budesonida", ": la receta dice 200 o 400 µg."],
+    ["Ulcon", ": la receta no indica la hora de la cena ni la fecha de fin."],
+    ["Levofloxacino", ": son 7 días, pero la receta no indica la fecha de inicio."]
+  ].forEach(function(p){
+    const li = el("li");
+    li.append(el("strong","",p[0]), document.createTextNode(p[1]));
+    ul.append(li);
+  });
+  alert.append(ul);
+  alert.append(el("p","emergency","Si vuelve a sangrar (heces negras o con sangre, vómito con sangre, mareo o desmayo), ir a urgencias."));
+  app.append(alert);
+
+  SLOTS.forEach(function(sl){
+    const sec = el("section","slot");
+    const h = el("h3");
+    h.append(el("span","",sl.title));
+    let sd = 0, sa = 0;
+    sl.items.forEach(function(it){ if (avail(it, sel)) { sa++; if (st[it.id]) sd++; } });
+    h.append(el("span","count", sd+" de "+sa));
+    sec.append(h);
+    if (sa && sd === sa) sec.classList.add("complete");
+
+    sl.items.forEach(function(it){
+      const on = !!st[it.id];
+      const ok = avail(it, sel);
+      const missed = past && ok && !on;
+      const b = el("button","item");
+      b.type = "button";
+      b.disabled = !ok;
+      if (missed) b.classList.add("missed");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      const box = el("span","box", on ? "✓" : (missed ? "✕" : ""));
+      const txt = el("span","txt");
+      const n = el("div","name", it.name);
+      if (it.tag) n.append(el("span","tag", it.tag));
+      const detail = ok
+        ? (missed ? "No registrada · "+it.dose : it.dose)
+        : "Empieza el "+new Date(it.from+"T12:00:00").toLocaleDateString("es",{day:"numeric",month:"long"});
+      txt.append(n, el("div","detail", detail));
+      b.append(box, txt);
+      if (on && st[it.id] && st[it.id].t) b.append(el("span","stamp","Tomada "+st[it.id].t));
+      b.addEventListener("click", function(){
+        const s = loadDay(sel);
+        if (s[it.id]) delete s[it.id]; else s[it.id] = {t: nowHM()};
+        saveDay(sel, s);
+        render(true);
+      });
+      sec.append(b);
+    });
+    app.append(sec);
+  });
+
+  const other = el("section","notes");
+  other.append(el("h2","","Otras indicaciones"));
+  other.append(el("p","","Dieta como esté indicada."));
+  other.append(el("p","","Oxígeno 2 L por cánula nasal para dormir."));
+  other.append(el("p","","Cita en enero: escribir por WhatsApp a la secretaria Reyna, 0414-3962849."));
+  app.append(other);
+}
+
+function render(keepScroll){
+  const y = window.scrollY;
+  const app = document.getElementById("app");
+  app.textContent = "";
+  if (view === "cal") renderCal(app); else renderDay(app);
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+
+render();
+</script>
+</body>
+</html>
