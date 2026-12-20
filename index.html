@@ -110,7 +110,7 @@ const SLOTS = [
     {id:"vitc", com:"Nuvitt Vitamina C liposomal", of:"Vitamina C liposomal 1 g", dose:"1 cápsula", nota:"Antes del desayuno"},
     {id:"ulcon_d", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes del desayuno", to:"2027-01-02"}]},
   {title:"7:00 am", items:[
-    {id:"apix", com:"Sin nombre comercial en la caja", of:"Apixabán 2,5 mg", dose:"1 tableta", from:"2026-12-25", aviso:"Horario de antes (7 am). La receta nueva dice 1 vez al día desde el 25/12"}]},
+    {id:"apix", com:"Sin nombre comercial en la caja", of:"Apixabán 2,5 mg", dose:"1 tableta", from:"2026-12-25"}]},
   {title:"8:00 am", items:[
     {id:"sacub_am", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
     {id:"ipra_am", com:"Bromuro de ipratropio", of:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones", nota:"Con aerocámara"},
@@ -133,7 +133,7 @@ const SLOTS = [
   {title:"Antes de la cena", items:[
     {id:"ulcon_c", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes de la cena", to:"2027-01-02"}]},
   {title:"7:00 pm", items:[
-    {id:"bisop", com:"Biotalol 5 mg", of:"Bisoprolol 5 mg", dose:"1 tableta", aviso:"Horario de antes (7 pm). Antes tomaba 10 mg; la receta nueva dice 5 mg"}]},
+    {id:"bisop", com:"Biotalol 5 mg", of:"Bisoprolol 5 mg", dose:"1 tableta"}]},
   {title:"8:00 pm", items:[
     {id:"sacub_pm", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
     {id:"nov2", com:"Novanta 20 mg", of:"Vonoprazán 20 mg", dose:"1 tableta", to:"2027-01-19", nota:"Por 1 mes: hasta el 19/01/2027"}]},
@@ -147,9 +147,6 @@ const SLOTS = [
   {title:"Horario por confirmar", items:[
     {id:"amio", com:"Sin marca visible en la caja", of:"Amiodarona clorhidrato 200 mg", dose:"1 tableta", nota:"Hora por confirmar"},
     {id:"pulmo", com:"Pulmolix labs", of:"N-acetilcisteína 600 mg", dose:"1 sobre", nota:"Diluido en agua. Hora por confirmar"}]},
-  {title:"Antes tomaba (no está en la receta nueva)", solo:true, items:[
-    {id:"bumelex", com:"Bumelex 1 mg", of:"Bumetanida 1 mg", dose:"No dar hasta confirmar con el médico", nota:"Antes: 7 am y 3 pm"},
-    {id:"espiro", com:"Espironolactona 50 mg", of:"Espironolactona 50 mg", dose:"No dar hasta confirmar con el médico", nota:"Antes: 12 del mediodía"}]},
   {title:"Pendiente", items:[
     {id:"hema", com:"—", of:"Hematología completa", dose:"Hacerla el 24/12", nota:"Avisar el resultado"}]}
 ];
@@ -346,8 +343,7 @@ function renderDay(app){
     ["Apixabán", " (anticoagulante) empieza el 25/12. Como hubo sangrado digestivo, preguntar al médico si debe iniciarse y cuándo."],
     ["Amiodarona y Pulmolix", ": la receta no indica la hora."],
     ["Probiótico", ": la caja dice 25 billones y la receta dice 20."],
-    ["Ipratropio y amiodarona", ": falta anotar el nombre comercial, porque no aparece en la caja de la foto."],
-    ["Bumelex y espironolactona", ": no están en la receta nueva. No darlos hasta confirmar con el médico."],
+    ["Amiodarona", ": falta anotar el nombre comercial, porque no aparece en la caja de la foto."],
     ["Levofloxacino", ": ya se tomó hoy (20/12). Sigue mañana 21/12 a las 11 am, 6 días más."]
   ].forEach(function(p){
     const li = el("li");
