@@ -79,6 +79,8 @@ button{font-family:inherit}
 .missedtxt{color:var(--bad);font-size:19px;font-weight:700;margin-top:4px}
 .stamp{font-size:19px;color:var(--ok);font-weight:700;margin-top:6px;display:block}
 .tagpend{display:inline-block;font-size:16px;font-weight:400;background:var(--warnbg);border:1px solid var(--warnline);color:var(--warn);border-radius:8px;padding:1px 8px;margin-left:6px}
+.soloitem{padding:16px;border-top:1px solid var(--line);background:#fbf1ee}
+.soloitem .dosis{color:var(--bad)}
 .notes{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
 .notes h2{font-size:24px;margin:0 0 8px}
 .notes p{margin:6px 0}
@@ -107,22 +109,22 @@ const SLOTS = [
   {title:"Antes del desayuno", items:[
     {id:"vitc", com:"Nuvitt Vitamina C liposomal", of:"Vitamina C liposomal 1 g", dose:"1 cápsula", nota:"Antes del desayuno"},
     {id:"ulcon_d", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes del desayuno"}]},
+  {title:"7:00 am", items:[
+    {id:"apix", com:"Sin nombre comercial en la caja", of:"Apixabán 2,5 mg", dose:"1 tableta", from:"2026-12-25", aviso:"Antes tomaba 7 am y 7 pm. La receta nueva dice 1 vez al día desde el 25/12. Confirmar con el médico antes de empezar"}]},
   {title:"8:00 am", items:[
     {id:"sacub_am", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
     {id:"ipra_am", com:"Sin nombre comercial anotado", of:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones", nota:"Con aerocámara"},
     {id:"nov1", com:"Novanta 20 mg", of:"Vonoprazán 20 mg", dose:"1 tableta"}]},
   {title:"9:00 am", items:[
     {id:"furo", com:"Lasix", of:"Furosemida 20 mg", dose:"1 tableta"},
-    {id:"bud_am", com:"BudeCort", of:"Budesonida", dose:"2 inhalaciones", nota:"Con aerocámara"},
-    {id:"apix", com:"Sin nombre comercial en la caja", of:"Apixabán 2,5 mg", dose:"1 tableta", from:"2026-12-25", aviso:"Preguntar al médico si ya debe empezar, por el sangrado"}]},
+    {id:"bud_am", com:"BudeCort", of:"Budesonida", dose:"2 inhalaciones", nota:"Con aerocámara"}]},
   {title:"Después del desayuno", items:[
     {id:"probio", com:"NOW Probiotic-10", of:"Probiótico", dose:"1 cápsula", aviso:"La caja dice 25 billones; la receta dice 20. Confirmar"}]},
   {title:"10:00 am", items:[
     {id:"vitd", com:"Nuvitt D3 + K2", of:"Vitamina D3/K2 5000 UI", dose:"1 tableta"},
     {id:"omega", com:"NOW Omega-3", of:"Omega 3 1000 mg", dose:"1 cápsula"}]},
   {title:"11:00 am", items:[
-    {id:"levo", com:"Kevol 500", of:"Levofloxacino 500 mg", dose:"1 tableta", nota:"Hasta el 26/12", from:"2026-12-21", to:"2026-12-26"},
-    {id:"bisop", com:"Biotalol 5 mg", of:"Bisoprolol 5 mg", dose:"1 tableta"}]},
+    {id:"levo", com:"Kevol 500", of:"Levofloxacino 500 mg", dose:"1 tableta", nota:"Hasta el 26/12", from:"2026-12-21", to:"2026-12-26"}]},
   {title:"Antes y con el almuerzo", items:[
     {id:"ulcon_a", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes del almuerzo"},
     {id:"actu", com:"Actumir 10 mg", of:"Empagliflozina 10 mg", dose:"1 tableta", nota:"Con el almuerzo"}]},
@@ -130,8 +132,10 @@ const SLOTS = [
     {id:"ipra_pm", com:"Sin nombre comercial anotado", of:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones", nota:"Con aerocámara"}]},
   {title:"Antes de la cena", items:[
     {id:"ulcon_c", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes de la cena"}]},
+  {title:"7:00 pm", items:[
+    {id:"bisop", com:"Biotalol 5 mg", of:"Bisoprolol 5 mg", dose:"1 tableta", aviso:"Antes tomaba 10 mg a las 7 pm. La receta nueva dice 5 mg: confirmar la dosis con el médico"}]},
   {title:"8:00 pm", items:[
-    {id:"sacub_pm", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
+    {id:"sacub_pm", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta. Antes solo la tomaba en la mañana. Confirmar con el médico"},
     {id:"nov2", com:"Novanta 20 mg", of:"Vonoprazán 20 mg", dose:"1 tableta"}]},
   {title:"9:00 pm", items:[
     {id:"bud_pm", com:"BudeCort", of:"Budesonida", dose:"2 inhalaciones", nota:"Con aerocámara"},
@@ -143,6 +147,9 @@ const SLOTS = [
   {title:"Horario por confirmar", items:[
     {id:"amio", com:"Sin marca visible en la caja", of:"Amiodarona clorhidrato 200 mg", dose:"1 tableta", nota:"Hora por confirmar"},
     {id:"pulmo", com:"Pulmolix labs", of:"N-acetilcisteína 600 mg", dose:"1 sobre", nota:"Diluido en agua. Hora por confirmar"}]},
+  {title:"Antes tomaba (no está en la receta nueva)", solo:true, items:[
+    {id:"bumelex", com:"Bumelex 1 mg", of:"Bumetanida 1 mg", dose:"No dar hasta confirmar con el médico", nota:"Antes: 7 am y 3 pm"},
+    {id:"espiro", com:"Espironolactona 50 mg", of:"Espironolactona 50 mg", dose:"No dar hasta confirmar con el médico", nota:"Antes: 12 del mediodía"}]},
   {title:"Pendiente", items:[
     {id:"hema", com:"—", of:"Hematología completa", dose:"Hacerla el 24/12", nota:"Avisar el resultado"}]}
 ];
@@ -175,7 +182,7 @@ function avail(it, k){ return (!it.from || k >= it.from) && (!it.to || k <= it.t
 function counts(k){
   const s = loadDay(k);
   let t = 0, d = 0;
-  SLOTS.forEach(function(sl){ sl.items.forEach(function(it){
+  SLOTS.forEach(function(sl){ if (sl.solo) return; sl.items.forEach(function(it){
     if (avail(it, k)) { t++; if (s[it.id]) d++; }
   }); });
   return {t:t, d:d};
@@ -289,6 +296,15 @@ function itemEl(it, st, ok, missed){
   return b;
 }
 
+function soloEl(it){
+  const d = el("div","soloitem");
+  d.append(el("span","lbl","Nombre comercial"), el("div","com", it.com));
+  d.append(el("span","lbl","Nombre oficial"), el("div","of", it.of));
+  d.append(el("div","dosis", it.dose));
+  if (it.nota) d.append(el("div","nota", it.nota));
+  return d;
+}
+
 function renderDay(app){
   const back = el("button","btn back","← Volver al calendario");
   back.type = "button";
@@ -332,6 +348,9 @@ function renderDay(app){
     ["Ulcraf", ": la receta no indica la fecha de fin."],
     ["Probiótico", ": la caja dice 25 billones y la receta dice 20."],
     ["Ipratropio y amiodarona", ": falta anotar el nombre comercial, porque no aparece en la caja de la foto."],
+    ["Neblum", ": la receta dice 2 veces al día. Antes solo se tomaba en la mañana."],
+    ["Bisoprolol", ": antes era 10 mg a las 7 pm. La receta dice 5 mg."],
+    ["Bumelex y espironolactona", ": no están en la receta nueva. No darlos hasta confirmar con el médico."],
     ["Levofloxacino", ": ya se tomó hoy (20/12). Sigue mañana 21/12 a las 11 am, 6 días más."]
   ].forEach(function(p){
     const li = el("li");
@@ -347,12 +366,13 @@ function renderDay(app){
     const h = el("h3");
     h.append(el("span","",sl.title));
     let sd = 0, sa = 0;
-    sl.items.forEach(function(it){ if (avail(it, sel)) { sa++; if (st[it.id]) sd++; } });
-    h.append(el("span","count", sd+" de "+sa));
+    if (!sl.solo) sl.items.forEach(function(it){ if (avail(it, sel)) { sa++; if (st[it.id]) sd++; } });
+    h.append(el("span","count", sl.solo ? "No dar" : sd+" de "+sa));
     sec.append(h);
     if (sa && sd === sa) sec.classList.add("complete");
 
     sl.items.forEach(function(it){
+      if (sl.solo) { sec.append(soloEl(it)); return; }
       const ok = avail(it, sel);
       const missed = past && ok && !st[it.id];
       sec.append(itemEl(it, st, ok, missed));
