@@ -90,7 +90,7 @@ const SLOTS = [
     {id:"seles", name:"Seles (vitamina E + selenio)", dose:"1 cápsula"}]},
   {title:"Antes del desayuno", items:[
     {id:"vitc", name:"Vitamina C liposomal 1 g", dose:"1 cápsula"},
-    {id:"ulcon_d", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes del desayuno"}]},
+    {id:"ulcon_d", name:"Ulcraf suspensión", dose:"5 mililitros, ½ hora antes del desayuno"}]},
   {title:"8:00 am", items:[
     {id:"sacub_am", name:"Sacubitrilo/valsartán 50 mg (Neblum)", dose:"½ tab"},
     {id:"ipra_am", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"},
@@ -108,12 +108,12 @@ const SLOTS = [
     {id:"levo", name:"Levofloxacino 500 mg", dose:"1 tab a las 11 am (6 días más)", from:"2026-12-21", to:"2026-12-26"},
     {id:"bisop", name:"Bisoprolol 5 mg", dose:"1 tab"}]},
   {title:"Antes y con el almuerzo", items:[
-    {id:"ulcon_a", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes del almuerzo"},
+    {id:"ulcon_a", name:"Ulcraf suspensión", dose:"5 mililitros, ½ hora antes del almuerzo"},
     {id:"actu", name:"Actumir (empagliflozina) 10 mg", dose:"1 tab con el almuerzo"}]},
   {title:"3:00 pm", items:[
     {id:"ipra_pm", name:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones con aerocámara"}]},
   {title:"Antes de la cena", items:[
-    {id:"ulcon_c", name:"Ulcon suspensión", dose:"5 cc, ½ hora antes de la cena"}]},
+    {id:"ulcon_c", name:"Ulcraf suspensión", dose:"5 mililitros, ½ hora antes de la cena"}]},
   {title:"8:00 pm", items:[
     {id:"sacub_pm", name:"Sacubitrilo/valsartán 50 mg (Neblum)", dose:"½ tab"},
     {id:"nov2", name:"Novanta 20 mg", dose:"1 tab"}]},
@@ -267,7 +267,7 @@ function renderDay(app){
   [
     ["Apixabán", " (anticoagulante) empieza el 25/12. Como hubo sangrado digestivo, preguntar al médico si debe iniciarse y cuándo."],
     ["Amiodarona y Pulmolix", ": la receta no indica la hora."],
-    ["Ulcon", ": la receta no indica la fecha de fin."],
+    ["Ulcraf", ": la receta no indica la fecha de fin."],
     ["Levofloxacino", ": ya se tomó hoy (20/12). Sigue mañana 21/12 a las 11 am, 6 días más."]
   ].forEach(function(p){
     const li = el("li");
