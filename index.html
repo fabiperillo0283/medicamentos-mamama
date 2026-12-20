@@ -110,7 +110,7 @@ const SLOTS = [
     {id:"vitc", com:"Nuvitt Vitamina C liposomal", of:"Vitamina C liposomal 1 g", dose:"1 cápsula", nota:"Antes del desayuno"},
     {id:"ulcon_d", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes del desayuno"}]},
   {title:"7:00 am", items:[
-    {id:"apix", com:"Sin nombre comercial en la caja", of:"Apixabán 2,5 mg", dose:"1 tableta", from:"2026-12-25", aviso:"Antes tomaba 7 am y 7 pm. La receta nueva dice 1 vez al día desde el 25/12. Confirmar con el médico antes de empezar"}]},
+    {id:"apix", com:"Sin nombre comercial en la caja", of:"Apixabán 2,5 mg", dose:"1 tableta", from:"2026-12-25", aviso:"Horario de antes (7 am). La receta nueva dice 1 vez al día desde el 25/12"}]},
   {title:"8:00 am", items:[
     {id:"sacub_am", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
     {id:"ipra_am", com:"Sin nombre comercial anotado", of:"Bromuro de ipratropio 20 µg", dose:"2 inhalaciones", nota:"Con aerocámara"},
@@ -133,9 +133,9 @@ const SLOTS = [
   {title:"Antes de la cena", items:[
     {id:"ulcon_c", com:"Ulcraf", of:"Sucralfato 1 g / 5 mL (suspensión oral)", dose:"5 mililitros", nota:"Media hora antes de la cena"}]},
   {title:"7:00 pm", items:[
-    {id:"bisop", com:"Biotalol 5 mg", of:"Bisoprolol 5 mg", dose:"1 tableta", aviso:"Antes tomaba 10 mg a las 7 pm. La receta nueva dice 5 mg: confirmar la dosis con el médico"}]},
+    {id:"bisop", com:"Biotalol 5 mg", of:"Bisoprolol 5 mg", dose:"1 tableta", aviso:"Horario de antes (7 pm). Antes tomaba 10 mg; la receta nueva dice 5 mg"}]},
   {title:"8:00 pm", items:[
-    {id:"sacub_pm", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta. Antes solo la tomaba en la mañana. Confirmar con el médico"},
+    {id:"sacub_pm", com:"Neblum 50 mg", of:"Sacubitrilo/valsartán 50 mg", dose:"½ tableta", aviso:"Media tableta: partir por la mitad"},
     {id:"nov2", com:"Novanta 20 mg", of:"Vonoprazán 20 mg", dose:"1 tableta"}]},
   {title:"9:00 pm", items:[
     {id:"bud_pm", com:"BudeCort", of:"Budesonida", dose:"2 inhalaciones", nota:"Con aerocámara"},
@@ -348,8 +348,6 @@ function renderDay(app){
     ["Ulcraf", ": la receta no indica la fecha de fin."],
     ["Probiótico", ": la caja dice 25 billones y la receta dice 20."],
     ["Ipratropio y amiodarona", ": falta anotar el nombre comercial, porque no aparece en la caja de la foto."],
-    ["Neblum", ": la receta dice 2 veces al día. Antes solo se tomaba en la mañana."],
-    ["Bisoprolol", ": antes era 10 mg a las 7 pm. La receta dice 5 mg."],
     ["Bumelex y espironolactona", ": no están en la receta nueva. No darlos hasta confirmar con el médico."],
     ["Levofloxacino", ": ya se tomó hoy (20/12). Sigue mañana 21/12 a las 11 am, 6 días más."]
   ].forEach(function(p){
