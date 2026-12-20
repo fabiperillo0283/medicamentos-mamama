@@ -86,6 +86,11 @@ button{font-family:inherit}
 .notes p{margin:6px 0}
 @media (max-width:420px){body{font-size:20px}.com{font-size:24px}.dosis{font-size:28px}.cell{min-height:60px;font-size:19px}.nav{width:52px;height:52px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.paciente{font-size:18px;font-weight:700;margin:0 0 8px}
+.prox{border:2px solid #2d6a4f;border-radius:14px;padding:14px;margin:12px 0;background:#f3faf6}
+.prox-h{font-size:20px;font-weight:700;margin-bottom:6px}
+.prox-i{font-size:18px;margin:4px 0}
+.prox-late{font-size:16px;color:#8a4b00;margin-top:8px}
 </style>
 </head>
 <body>
@@ -201,6 +206,47 @@ function el(tag, cls, text){
   return e;
 }
 
+function slotMin(t){
+  const m = /^(\d{1,2}):(\d{2}) (am|pm)$/i.exec(t || "");
+  if (!m) return null;
+  let h = parseInt(m[1], 10) % 12;
+  if (m[3].toLowerCase() === "pm") h += 12;
+  return h*60 + parseInt(m[2], 10);
+}
+function durTxt(n){
+  if (n < 60) return n + " minutos";
+  const h = Math.floor(n/60), r = n % 60;
+  let s = (h === 1) ? "1 hora" : h + " horas";
+  if (r) s += " y " + r + " minutos";
+  return s;
+}
+function proximaEl(){
+  const box = el("div","prox");
+  const st = loadDay(TODAY);
+  const nw = new Date();
+  const cur = nw.getHours()*60 + nw.getMinutes();
+  let next = null;
+  const late = [];
+  SLOTS.forEach(function(sl){
+    if (sl.solo) return;
+    const m = slotMin(sl.title);
+    if (m === null) return;
+    const pend = sl.items.filter(function(it){ return avail(it, TODAY) && !st[it.id]; });
+    if (!pend.length) return;
+    if (m >= cur) { if (!next || m < next.m) next = {m: m, title: sl.title, items: pend}; }
+    else pend.forEach(function(it){ late.push(it); });
+  });
+  if (next) {
+    const n = next.m - cur;
+    box.append(el("div","prox-h", n === 0 ? "Ahora te toca" : "Próxima toma en " + durTxt(n) + " (" + next.title + ")"));
+    next.items.forEach(function(it){ box.append(el("div","prox-i", it.com + " · " + it.dose)); });
+  } else {
+    box.append(el("div","prox-h","Ya no quedan tomas para hoy."));
+  }
+  if (late.length) box.append(el("div","prox-late","Pendientes de horas anteriores: " + late.map(function(it){ return it.com; }).join(", ") + "."));
+  return box;
+}
+
 function renderCal(app){
   const head = el("div","calhead");
   const prev = el("button","btn nav","‹"); prev.type="button"; prev.setAttribute("aria-label","Mes anterior");
@@ -216,6 +262,8 @@ function renderCal(app){
 
   app.append(
     el("h1","","Tomas diarias de medicamentos"),
+    el("p","paciente","Julieta Werner Sortino"),
+    proximaEl(),
     el("p","sub","Toca un día para ver y marcar sus tomas. Los días pasados muestran las tomas no registradas."),
     today,
     head
@@ -390,6 +438,7 @@ function render(keepScroll){
   window.scrollTo(0, keepScroll ? y : 0);
 }
 
+setInterval(function(){ if (view === "cal") render(true); }, 60000);
 render();
 </script>
 </body>
